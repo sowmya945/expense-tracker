@@ -1,5 +1,5 @@
 from django.db.models import Sum
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ExpenseForm
 from .models import Expense
@@ -18,3 +18,19 @@ def add_expense(request):
         form.save()
         return redirect("expense_list")
     return render(request, "expenses/form.html", {"form": form})
+
+def edit_expense(request, pk):
+    expense = get_object_or_404(Expense, pk=pk)
+    form = ExpenseForm(request.POST or None, instance=expense)
+    if form.is_valid():
+        form.save()
+        return redirect("expense_list")
+    return render(request, "expenses/form.html",
+                  {"form": form, "expense": expense})
+
+def delete_expense(request, pk):
+    expense = get_object_or_404(Expense, pk=pk)
+    if request.method == "POST":
+        expense.delete()
+        return redirect("expense_list")
+    return render(request, "expenses/delete.html", {"expense": expense})

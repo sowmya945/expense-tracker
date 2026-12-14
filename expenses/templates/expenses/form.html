@@ -1,4 +1,4 @@
-<h1>Add Expense</h1>
+<h1>{% if expense %}Edit{% else %}Add{% endif %} Expense</h1>
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
