@@ -1,0 +1,10 @@
+<h1>My Expenses</h1>
+<p><strong>Total: ₹{{ total }}</strong></p>
+
+<ul>
+  {% for expense in expenses %}
+    <li>{{ expense.date }}: {{ expense.title }}, ₹{{ expense.amount }}</li>
+  {% empty %}
+    <li>No expenses yet.</li>
+  {% endfor %}
+</ul>
