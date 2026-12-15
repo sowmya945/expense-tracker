@@ -5,7 +5,8 @@
 <ul>
   {% for expense in expenses %}
     <li>
-      {{ expense.date }}: {{ expense.title }}, ₹{{ expense.amount }}
+      {{ expense.date }}: {{ expense.title }} ({{ expense.get_category_display }}), ₹{{ expense.amount }}
+      
       <a href="{% url 'edit_expense' expense.pk %}">Edit</a>
       <a href="{% url 'delete_expense' expense.pk %}">Delete</a>
     </li>
